@@ -1,0 +1,20 @@
+# python / packaging
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.python-version
+
+# tooling
+.pytest_cache/
+.ruff_cache/
+
+# local assistant / analysis state
+.claude/
+CLAUDE.md
+.mcp.json
+.tokensave/
+graphify-out/
+.graphifyignore

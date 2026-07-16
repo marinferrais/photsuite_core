@@ -1,0 +1,41 @@
+[project]
+name = "photsuite-core"
+# version lives once, in src/photsuite_core/__init__.py (__version__);
+# hatchling reads it at build time ([tool.hatch.version] below)
+dynamic = ["version"]
+description = "Shared core of the phot_* asteroid photometry pipelines: observatory registry, target-name resolution, logging"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Marin Ferrais" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# nicer asteroid name resolution (optional everywhere in the suite)
+rocks = ["space-rocks>=1.9"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/photsuite_core/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/photsuite_core"]
+# the unified observatory registry ships as package data
+artifacts = ["data/*.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
