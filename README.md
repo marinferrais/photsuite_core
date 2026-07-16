@@ -1,8 +1,45 @@
 # photsuite-core
 
-The shared core of the `phot_*` asteroid photometry suite
-([phot_calib](../phot_calib) → [mophot](../mophot) →
-[phot_lightcurves](../phot_lightcurves) → [phot_colors](../phot_colors)).
+The shared core of the `phot_*` asteroid photometry suite — and, as every
+pipeline depends on it, the natural front page for the suite as a whole.
+
+## The suite
+
+Four pipelines, each its own repo/package, chained through files (never
+Python state):
+
+```
+raw FITS frames (one night, one telescope)
+    │
+[phot_calib]        bias/dark/flat calibration + plate-solving
+    │                 → calibrated FITS, WCS + PLTSOLVD/WCSRMS provenance,
+    │                   grouped one folder per target/filter/night;
+    │                   platesolve.ecsv night QC
+[mophot]            moving-object photometry of one night
+    │                 → lightcurves/<slug>.ecsv (+ .rst / ALCDEF exports),
+    │                   diagnostics, movie
+[phot_lightcurves]  multi-night lightcurves: shifting, Fourier, periods
+    │                 → results/<observer>.ecsv catalog rows, plots
+[phot_colors]       colours from multi-filter sequences + taxonomy
+                      → colors ECSV, reflectance, classification
+                      (its V−R feeds back into `phot-lc enrich --vr`)
+```
+
+Each hand-off is a documented file contract (see the DESIGN.md of the
+producing pipeline): mophot ingests phot_calib's calibrated folders and
+reads its solve provenance from the headers; phot_lightcurves reads
+mophot's per-target ECSV natively; phot_colors consumes phot_lightcurves'
+readers, Fourier machinery and period results as a package dependency.
+
+Development layout: the repos are cloned as siblings and resolve each
+other via `[tool.uv.sources]` path dependencies (`uv sync` in any pipeline
+picks up the rest); each repo's CI checks the needed siblings out next to
+it. All packages share the same conventions: Python ≥ 3.11, ruff at 100
+columns, hatchling with the version single-sourced in `__init__.py`,
+PEP 735 dev groups, MIT.
+
+## What lives in the core
+
 Code the pipelines used to carry as diverging copies lives here once:
 
 | module | contents | consumers |
