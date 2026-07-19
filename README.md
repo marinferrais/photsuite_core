@@ -25,7 +25,7 @@ raw FITS frames (one night, one telescope)
                       (its V−R feeds back into `phot-lc enrich --vr`)
 ```
 
-Each hand-off is a documented file contract (see the DESIGN.md of the
+Each hand-off is a documented file contract (see the `docs/` of the
 producing pipeline): mophot ingests phot_calib's calibrated folders and
 reads its solve provenance from the headers; phot_lightcurves reads
 mophot's per-target ECSV natively; phot_colors consumes phot_lightcurves'
