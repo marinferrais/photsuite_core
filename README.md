@@ -31,10 +31,11 @@ reads its solve provenance from the headers; phot_lightcurves reads
 mophot's per-target ECSV natively; phot_colors consumes phot_lightcurves'
 readers, Fourier machinery and period results as a package dependency.
 
-**[docs/worked-example.md](docs/worked-example.md)** runs one real night —
-asteroid (1943) Anteros on TRAPPIST-South — through phot_calib → mophot →
-phot_lightcurves end to end, with the actual commands and outputs, recovering
-its known 2.87 h rotation period to <0.5%.
+**[docs/worked-example.md](docs/worked-example.md)** runs real data of asteroid
+(1943) Anteros through all four pipelines — phot_calib → mophot →
+phot_lightcurves for the rotation period (recovered to <0.5% of the literature
+value), and phot_colors on a BVRI campaign for the colours and taxonomy — with
+the actual commands and outputs at every step.
 
 Development layout: the repos are cloned as siblings and resolve each
 other via `[tool.uv.sources]` path dependencies (`uv sync` in any pipeline

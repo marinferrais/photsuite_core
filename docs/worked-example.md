@@ -1,13 +1,18 @@
-# A night from raw frames to a rotation period
+# (1943) Anteros through the whole suite
 
-This walks one real night through the whole suite — **phot_calib → mophot →
-phot_lightcurves** — so the "four pipelines, one system" story is concrete.
-Every command and number below is from an actual run; nothing is invented.
+This walks real data of near-Earth asteroid **(1943) Anteros** through all four
+pipelines — **phot_calib → mophot → phot_lightcurves** for the rotation period
+(Stages 1–3), and **phot_colors** for the colours and taxonomy (Stage 4) — so
+the "four pipelines, one system" story is concrete. Every command and number
+below is from an actual run; nothing is invented.
 
-**The night.** Near-Earth asteroid **(1943) Anteros**, observed with
-**TRAPPIST-South** on **2026-07-06**: 239 × 60 s exposures in the R band over
-4.9 hours (airmass 1.2 → 2.7). Anteros has a well-known rotation period of
-**2.8695 h** (LCDB), so it is a clean end-to-end check.
+Two real datasets of the same object:
+
+- **Stages 1–3** use one night from **TRAPPIST-South**, 2026-07-06: 239 × 60 s
+  exposures in the R band over 4.9 hours (airmass 1.2 → 2.7). Anteros has a
+  well-known rotation period of **2.8695 h** (LCDB), a clean end-to-end check.
+- **Stage 4** needs *multi-filter* data, so it uses a separate **BVRI campaign**
+  from **TRAPPIST-North** (6 nights over ~26 days).
 
 The pipelines hand off through files, so each stage is a separate command and
 you can inspect the products in between.
@@ -154,14 +159,71 @@ it further.
 
 ---
 
-## Colours (not this night)
+## Stage 4 — phot_colors: multi-filter photometry → colours + taxonomy
 
-The fourth pipeline, **phot_colors**, needs an *interleaved multi-filter*
-(BVRI) sequence to solve colours; this night is R-only, so it does not apply
-here. Given such a night, `phot-colors solve` produces V−R etc. with full
-covariance and a taxonomic class, and the V−R feeds back into
-`phot-lc enrich --vr`. See the
-[phot_colors guide](https://github.com/marinferrais/phot_colors/blob/main/docs/guide.md).
+Colours need an *interleaved multi-filter* sequence, which the R-only night
+above does not have — so this stage uses a separate **BVRI campaign** of Anteros
+(TRAPPIST-North, 6 nights, 152 points: 100 R, 20 B, 19 V, 13 I). phot_colors
+reads the same `.rst` schema. Solve the colours:
+
+```bash
+phot-colors solve 01943_TN_2026_BVRI.rst -o colors.ecsv
+```
+
+```
+night-to-night scatter inflates the combined covariance by birge=3.72
+  (reflectance/classification widen accordingly)
+colours (R-referenced, 6 nights, model=poly):
+  B-V = +0.839 ± 0.038         V-I = +0.892 ± 0.034
+  V-R = +0.408 ± 0.138  [inflated]   R-I = +0.485 ± 0.149  [inflated]
+  B-I = +1.731 ± 0.042         B-R = +1.246 ± 0.173  [inflated]
+```
+
+Two things to read here. First, phot_colors solves each night jointly (a
+per-band constant — the colour — plus a rotation trend per sequence), so the
+0.14 mag rotation does not leak into the colours. Second, the colours **against
+R** (V−R, R−I, B−R) come out with large night-to-night scatter (Birge ≈ 3.7) and
+are flagged `[inflated]`, while the colours *not* involving R (B−V, V−I, B−I)
+are tight and consistent (Birge = 1.0).
+
+Is that rotational contamination the detrending missed? Feed in the period from
+Stage 3 and check:
+
+```bash
+phot-colors solve 01943_TN_2026_BVRI.rst --model fourier -p 2.8695 -o colors_f.ecsv
+```
+
+The Birge is essentially unchanged (3.74), so the scatter is **not** rotational
+— it points to a zero-point inconsistency between the R lightcurve points and
+the sparse BVI points across nights, which is a real data issue worth chasing
+rather than a pipeline artefact. Crucially, the classifier does not ignore it:
+the (now-inflated) covariance is what it consumes.
+
+```bash
+phot-colors classify colors.ecsv
+```
+
+```
+colour-space (Dandy 2003):      best T;  within 1-sigma: T, S, D, X, R, Q
+reflectance-space (Bus-DeMeo):  best D;  within 1-sigma: D, L, Sv, T, S, K, ...
+```
+
+The relative reflectance spectrum behind that (from `phot-colors report`,
+normalised at V) rises to the red:
+
+```
+B 0.84   V 1.00   R 1.06   I 1.19
+```
+
+That reddish, red-rising spectrum is consistent with
+the S/L complex expected for Anteros (an L/S-type) — but the classification is
+honestly **degenerate**: with the R-relative colours inflated, many classes sit
+within 1σ and the data cannot separate them. That is the correct answer for this
+campaign, not a false-precise single class. The measured V−R then feeds back
+into the lightcurve reduction via `phot-lc enrich --vr`, closing the loop.
+
+See the [phot_colors guide](https://github.com/marinferrais/phot_colors/blob/main/docs/guide.md)
+and [methods](https://github.com/marinferrais/phot_colors/blob/main/docs/methods.md).
 
 ---
 
@@ -169,10 +231,15 @@ covariance and a taxonomic class, and the V−R feeds back into
 
 - **The hand-offs are real files.** phot_calib stamps solve provenance into the
   FITS headers → mophot reads it into `frames.ecsv`; mophot writes a `.rst`
-  lightcurve → phot_lightcurves reads it natively. No shared in-memory state.
+  lightcurve → phot_lightcurves reads it natively; the same `.rst` schema feeds
+  phot_colors, whose V−R feeds back into `phot-lc enrich`. No shared in-memory
+  state.
 - **The pipeline protects you.** mophot detected the drifting NEA field and
   refused a method that would have produced garbage, naming the fix; `--from`
   resumed without repeating the expensive photometry.
-- **The science comes out right.** One night of TRAPPIST data, run through three
-  pipelines, recovered a known asteroid rotation period to <0.5% with an honest
-  uncertainty — and flagged its own single-night alias ambiguity.
+- **The science comes out right — and the errors are honest.** One night
+  recovered the known rotation period to <0.5% (and flagged its own single-night
+  alias). The BVRI campaign returned a reddish spectrum consistent with Anteros's
+  S/L complex, but reported an appropriately *degenerate* class because the
+  R-relative colours were inconsistent night-to-night — the pipeline inflated the
+  covariance and refused false precision rather than hiding the problem.
