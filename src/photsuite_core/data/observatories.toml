@@ -129,7 +129,7 @@ elevation_m = 0.0
 [observatory.I40]
 name = "TRAPPIST-South"
 abbrv = "TS"
-aliases = ["TRAPPIST-South", "TRAPPIST", "TRAP", "TS", "La Silla"]
+aliases = ["TRAPPIST-South", "TRAPPIST", "TRAP", "TS", "La Silla", "TRAPPIST-S"]
 instruments = ["FLI-New"]
 telescope = "TRAPPIST"
 instrument = "FLI-New"
