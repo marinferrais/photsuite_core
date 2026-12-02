@@ -54,6 +54,19 @@ def test_unified_registry_is_a_superset_of_all_three_pipelines(bundled):
         assert code in codes, f"code {code} lost in the merge"
 
 
+def test_ground_sites_carry_coordinates(bundled):
+    # Every ground observatory (space ones are keyed '@...') has a geodetic
+    # latitude and an east longitude, for Sun-altitude (twilight) cuts.
+    for code, blk in bundled["observatory"].items():
+        if code.startswith("@"):
+            continue
+        assert -90 <= blk["latitude_deg"] <= 90, code
+        assert -180 <= blk["longitude_deg"] <= 180, code
+    ts, tn = bundled["observatory"]["I40"], bundled["observatory"]["Z53"]
+    assert (ts["latitude_deg"], ts["longitude_deg"]) == pytest.approx((-29.255, -70.739), abs=2e-3)
+    assert (tn["latitude_deg"], tn["longitude_deg"]) == pytest.approx((31.206, -7.866), abs=2e-3)
+
+
 def test_short_names_resolve_for_lightcurves_semantics(bundled):
     """IAUcodes' code->short-name lookups must keep returning the historical
     short names, now stored as `abbrv`."""

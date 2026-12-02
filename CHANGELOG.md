@@ -4,6 +4,16 @@ Notable changes, newest first. Convention: landed work is recorded here
 (one entry per change-set, with the date); `README.md` describes the
 package as it is. Releases get a version heading when one is cut.
 
+## 2026-12-02
+
+- **Site coordinates in the registry.** Every ground observatory block now
+  carries `latitude_deg` (geodetic, north) and `longitude_deg` (east,
+  -180..180), derived from the MPC parallax constants (ObsCodes list,
+  WGS84; ~100 m). phot_lightcurves uses them for Sun-altitude (twilight)
+  flags; personal override files can add them for other codes. `elevation_m`
+  is unchanged (mophot's scintillation term reads it), so codes without it
+  keep falling back to 0.
+
 ## 2026-07-16 — 0.1.0, initial extraction
 
 - Package created as the shared core of the `phot_*` suite, extracted
