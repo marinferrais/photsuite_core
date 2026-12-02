@@ -31,6 +31,10 @@
 #   trim              overscan boxes per binning             (phot_calib)
 #   require_masters   masters needed to calibrate            (phot_calib)
 #   gain/read_noise/diameter_cm/elevation_m                  (mophot)
+#   latitude_deg      geodetic latitude, degrees north       (phot_lightcurves:
+#   longitude_deg     longitude, degrees EAST (-180..180)     twilight flags)
+#                     Bundled values derive from the MPC parallax constants
+#                     (ObsCodes list, WGS84); ~100 m, plenty for Sun altitudes.
 # Optional sub-tables: [.keywords] (header-key overrides), [.filters]
 # (FILTER->band overrides), [.defaults.<section>] (mophot run-config
 # overrides for this instrument).
@@ -128,6 +132,8 @@ elevation_m = 0.0
 
 [observatory.I40]
 name = "TRAPPIST-South"
+latitude_deg = -29.2546
+longitude_deg = -70.7394
 abbrv = "TS"
 aliases = ["TRAPPIST-South", "TRAPPIST", "TRAP", "TS", "La Silla", "TRAPPIST-S"]
 instruments = ["FLI-New"]
@@ -146,6 +152,8 @@ readoutm = ["READOUTM"]
 
 [observatory.Z53]
 name = "TRAPPIST-North"
+latitude_deg = 31.2062
+longitude_deg = -7.8664
 abbrv = "TN"
 aliases = ["TRAPPIST-North", "TN", "ACP->NTM", "Oukaimeden"]
 instruments = ["Andor Tech"]
@@ -162,6 +170,8 @@ elevation_m = 2751.0
 
 [observatory.W39]
 name = "Robinson Observatory"
+latitude_deg = 28.5917
+longitude_deg = -81.1906
 abbrv = "RO"
 aliases = ["Robinson Observatory", "Robinson", "RCOS", "RO"]
 instruments = ["ZWO ASI2600MM Pro"]
@@ -177,18 +187,24 @@ elevation_m = 50.0
 
 [observatory.Z25]
 name = "SPECULOOS-Artemis"
+latitude_deg = 28.3000
+longitude_deg = -16.5097
 abbrv = "Artemis"
 aliases = ["Artemis", "SPECULOOS-Artemis", "ACP->Artemis", "SNO1"]
 # detector constants unknown -> inherit [generic]
 
 [observatory.W75]
 name = "SPECULOOS-South"
+latitude_deg = -24.6161
+longitude_deg = -70.3906
 abbrv = "SSO2"
 aliases = ["Callisto", "Europa", "Io", "Ganymede", "SPECULOOS"]
 # detector constants unknown -> inherit [generic]
 
 [observatory.309]
 name = "Paranal"
+latitude_deg = -24.6272
+longitude_deg = -70.4043
 aliases = ["Paranal"]
 # detector constants unknown -> inherit [generic]
 
@@ -202,49 +218,71 @@ aliases = ["Paranal"]
 
 [observatory.690]
 name = "Lowell Discovery Telescope, Flagstaff"
+latitude_deg = 35.2020
+longitude_deg = -111.6633
 abbrv = "LDT"
 aliases = ["DTC"]                              # former name: Discovery Channel Telescope
 
 [observatory.699]
 name = "Lowell Observatory - LONEOS"
+latitude_deg = 35.0959
+longitude_deg = -111.5367
 abbrv = "LO"
 
 [observatory.J43]
 name = "MOSS - Oukaimeden Observatory"
+latitude_deg = 31.2064
+longitude_deg = -7.8665
 abbrv = "MOSS"
 aliases = ["MO"]
 
 [observatory.010]
 name = "C2PU - Caussols"
+latitude_deg = 43.7509
+longitude_deg = 6.9212
 abbrv = "C2PU"
 
 [observatory.J13]
 name = "Liverpool Telescope, La Palma"
+latitude_deg = 28.7625
+longitude_deg = -17.8792
 abbrv = "LT"
 
 [observatory.Q68]
 name = "Blue Mountains Observatory, Leura"
+latitude_deg = -33.7021
+longitude_deg = 150.3374
 abbrv = "BMO"
 
 [observatory.U82]
 name = "CS3 - Palmer Divide Station, Landers"
+latitude_deg = 34.2725
+longitude_deg = -116.3848
 abbrv = "CS3"
 aliases = ["BW"]                               # Brian Warner
 
 [observatory.U81]
 name = "CS3 - Trojan Station, Landers"
+latitude_deg = 34.2725
+longitude_deg = -116.3849
 abbrv = "CS3TS"
 
 [observatory.104]
 name = "San Marcello Pistoiese"
+latitude_deg = 44.0642
+longitude_deg = 10.8038
 abbrv = "SMP"
 
 [observatory.557]
 name = "Ondrejov"
+latitude_deg = 49.9148
+longitude_deg = 14.7796
 abbrv = "D65"                                  # Petr Pravec
 
 [observatory.W74]
 name = "Danish Telescope, La Silla"
+latitude_deg = -29.2579
+longitude_deg = -70.7375
 abbrv = "DK154"
 
 [observatory."@jwst"]
@@ -253,56 +291,84 @@ abbrv = "JWST/MIRI"
 
 [observatory.517]
 name = "Geneva Observatory"
+latitude_deg = 46.3108
+longitude_deg = 6.1358
 abbrv = "GO"
 
 [observatory.066]
 name = "National Observatory of Athens"
+latitude_deg = 37.9723
+longitude_deg = 23.7182
 abbrv = "NOA"
 
 [observatory.493]
 name = "Calar Alto Observatory"
+latitude_deg = 37.2235
+longitude_deg = -2.5458
 abbrv = "CAHA"
 
 [observatory.691]
 name = "Spacewatch 0.9-m, Kitt Peak"
+latitude_deg = 31.9622
+longitude_deg = -111.6004
 abbrv = "SW09m"
 
 [observatory.J04]
 name = "ESA Optical Ground Station, Teide"
+latitude_deg = 28.3010
+longitude_deg = -16.5118
 abbrv = "OGS"
 
 [observatory.954]
 name = "Teide Observatory (IAC80)"
+latitude_deg = 28.2984
+longitude_deg = -16.5094
 abbrv = "IAC80"
 
 [observatory.K90]
 name = "Sopot Astronomical Observatory"
+latitude_deg = 44.5302
+longitude_deg = 20.5458
 abbrv = "SAO"
 
 [observatory.L54]
 name = "Berthelot Observatory"
+latitude_deg = 45.6165
+longitude_deg = 22.8888
 abbrv = "BO"
 
 [observatory.Y28]
 name = "OASI, Nova Itacuruba"
+latitude_deg = -8.7887
+longitude_deg = -38.6874
 abbrv = "OASI"
 
 [observatory.K11]
 name = "Observatoire de Pommier"
+latitude_deg = 45.8794
+longitude_deg = 2.8808
 abbrv = "OdP"
 
 [observatory.V24]
 name = "Sonoran Desert Skies Observatory"
+latitude_deg = 31.8668
+longitude_deg = -109.5160
 abbrv = "Helms"                                # Alex Helms
 
 [observatory.D35]
 name = "Lulin Observatory"
+latitude_deg = 23.4686
+longitude_deg = 120.8736
 abbrv = "Lulin"
 
 [observatory.Y68]
 name = "TTT3"
+latitude_deg = 28.2989
+longitude_deg = -16.5092
 abbrv = "TTT3"
 
 [observatory.Y65]
 name = "TTT1"
+latitude_deg = 28.2987
+longitude_deg = -16.5096
 abbrv = "TTT1"
