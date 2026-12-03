@@ -16,4 +16,4 @@ Each pipeline keeps its own thin ``registry.py`` / ``naming.py`` / ``logs.py``
 façade so its public API is unchanged; only the shared mechanics moved.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

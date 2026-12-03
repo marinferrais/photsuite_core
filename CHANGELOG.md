@@ -4,7 +4,7 @@ Notable changes, newest first. Convention: landed work is recorded here
 (one entry per change-set, with the date); `README.md` describes the
 package as it is. Releases get a version heading when one is cut.
 
-## 2026-12-02
+## 2026-12-03 — 0.2.0, site coordinates
 
 - **Site coordinates in the registry.** Every ground observatory block now
   carries `latitude_deg` (geodetic, north) and `longitude_deg` (east,
